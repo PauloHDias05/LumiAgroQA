@@ -14,12 +14,12 @@
 // ***********************************************************
 
 // Import commands.js using ES2015 syntax:
-import 'cypress-mochawesome-reporter/register'
-import './commands'
+import "cypress-mochawesome-reporter/register";
+import "./commands";
 // Oculta logs de XHR e Fetch no painel do Cypress
 const origLog = Cypress.log;
 Cypress.log = function (opts, ...other) {
-  if (opts.displayName === 'xhr' || opts.displayName === 'fetch') {
+  if (opts.displayName === "xhr" || opts.displayName === "fetch") {
     return;
   }
   return origLog(opts, ...other);
@@ -27,9 +27,7 @@ Cypress.log = function (opts, ...other) {
 // cypress/support/e2e.js
 
 afterEach(function () {
-  // Executa após CADA 'it()' de qualquer arquivo de teste
-  if (this.currentTest.state === 'passed') {
-    // O Cypress gera o nome da imagem automaticamente com o nome do teste
-    cy.screenshot(); 
+  if (this.currentTest.state === "failed") {
+    cy.screenshot(this.currentTest.title, { capture: "viewport" });
   }
 });
