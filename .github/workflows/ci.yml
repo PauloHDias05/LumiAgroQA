@@ -27,7 +27,7 @@ jobs:
           LANG: pt_BR.UTF-8
           LANGUAGE: pt_BR:pt
           LC_ALL: pt_BR.UTF-8
-          CYPRESS_urlbase: ${{ secrets.URLBASE }}
+          CYPRESS_urlbase: ${{secrets.URLBASE }}
           CYPRESS_email_novo: ${{ secrets.EMAIL_NOVO }}
           CYPRESS_email_novo2: ${{ secrets.EMAIL_NOVO2 }}
           CYPRESS_email_novo3: ${{ secrets.EMAIL_NOVO3 }}
@@ -38,7 +38,7 @@ jobs:
           CYPRESS_senha_menor8: ${{ secrets.SENHA_MENOR8 }}
           CYPRESS_senha_invalida: ${{ secrets.SENHA_INVALIDA }}
           CYPRESS_nome_padrao: ${{ secrets.NOME_PADRAO }}
-          CYPRESS_login: '{"username":"${{ secrets.LOGIN_USERNAME }}","password":"${{ secrets.LOGIN_PASSWORD }}"}'    
+          CYPRESS_login: '{"username":"${{ secrets.LOGIN_USERNAME }}","password":"${{ secrets.LOGIN_PASSWORD }}"}'
 
       - name: Upload Cypress report
         if: always()
@@ -48,7 +48,6 @@ jobs:
           path: cypress/reports/html
           if-no-files-found: ignore
 
-      
       - name: Upload Cypress videos
         if: always()
         uses: actions/upload-artifact@v7
@@ -57,12 +56,10 @@ jobs:
           path: cypress/videos
           if-no-files-found: ignore
 
-      
       - name: Setup Pages
         if: always()
         uses: actions/configure-pages@v5
 
-     
       - name: Upload report for GitHub Pages
         if: always()
         uses: actions/upload-pages-artifact@v4
@@ -72,7 +69,6 @@ jobs:
   deploy-report:
     needs: cypress-run
 
-    
     if: always()
 
     permissions:
@@ -89,5 +85,3 @@ jobs:
       - name: Deploy report
         id: deployment
         uses: actions/deploy-pages@v4
-
-        
