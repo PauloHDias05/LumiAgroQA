@@ -15,7 +15,7 @@ describe("Lumi Planos", () => {
       "nome_padrao",
     ]).then((values) => {
       env = values;
-      cy.visit(env.urlbase);
+      cy.visit("https://lumi-agro.vercel.app/");
       cy.get(".hidden.gap-3 > .text-white").click();
       cy.url().should("eq", "https://lumi-agro.vercel.app/entrar");
       cy.get('[name="email"]').type(env.email_padrao);
