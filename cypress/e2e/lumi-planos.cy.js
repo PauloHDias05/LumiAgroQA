@@ -3,23 +3,23 @@ describe("Lumi Planos", () => {
   beforeEach(() => {
     cy.env(["urlbase", "login"]).then(({ urlbase: base, login }) => {
       urlbase = base;
-      cy.visit(urlbase);
+      cy.visit("https://lumi-agro.vercel.app/");
       cy.get(".hidden.gap-3 > .text-white").click();
-      cy.url().should("eq", urlbase + "entrar");
+      cy.url().should("eq", "https://lumi-agro.vercel.app/entrar");
       cy.get('[name="email"]').type(login.username);
       cy.get('[name="password"]').type(login.password);
       cy.get(".inline-flex").click();
-      cy.url().should("eq", urlbase + "assinatura");
+      cy.url().should("eq", "https://lumi-agro.vercel.app/assinatura");
     });
   });
   context("Cenario acessar planos mensais", () => {
     beforeEach(() => {
       cy.get(".w-10").click();
-      cy.url().should("eq", urlbase);
+      cy.url().should("eq", "https://lumi-agro.vercel.app/");
     });
     it("Acessar planos", () => {
       cy.contains("Planos").click();
-      cy.url().should("eq", urlbase + "precos");
+      cy.url().should("eq", "https://lumi-agro.vercel.app/precos");
       cy.contains("p", "R$ 109,90").should("be.visible");
       cy.contains("p", "R$ 127,90").should("be.visible");
       cy.contains("p", "R$ 249,90").should("be.visible");
