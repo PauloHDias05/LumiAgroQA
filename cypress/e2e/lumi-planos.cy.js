@@ -1,6 +1,8 @@
 describe("Lumi Planos", () => {
   let env;
   beforeEach(() => {
+    cy.clearCookies();
+    cy.clearLocalStorage();
     cy.env([
       "urlbase",
       "email_novo",
@@ -15,6 +17,7 @@ describe("Lumi Planos", () => {
       "nome_padrao",
     ]).then((values) => {
       env = values;
+
       cy.visit("https://lumi-agro.vercel.app/");
       cy.get(".hidden.gap-3 > .text-white").click();
       cy.url().should("eq", "https://lumi-agro.vercel.app/entrar");
@@ -54,7 +57,9 @@ describe("Lumi Planos", () => {
   });
   context("Cenario acessar planos anuais", () => {
     beforeEach(() => {
-      cy.contains("Planos").click();
+      cy.get(".text-xl").click();
+      cy.url().should("eq", "https://lumi-agro.vercel.app/");
+      cy.contains("Planos").click({ timeout: 10000 });
       cy.url().should("eq", "https://lumi-agro.vercel.app/precos");
       cy.contains("button", "Anual").click();
       cy.contains("p", "R$ 1.099,00").should("be.visible");

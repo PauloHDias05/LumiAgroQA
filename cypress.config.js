@@ -19,6 +19,7 @@ module.exports = defineConfig({
   allowCypressEnv: true,
 
   e2e: {
+    testIsolation: true,
     retries: {
       runMode: 2, // Se falhar no terminal, tenta mais 2 vezes automaticamente
       openMode: 1, // No modo gráfico (cypress open)
